@@ -1,0 +1,692 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Srija | Portfolio</title>
+
+<style>
+:root {
+    --bg: #f7f8fc;
+    --card: #ffffff;
+    --text: #172033;
+    --muted: #68738a;
+    --accent: #6558e8;
+    --border: #e4e8f1;
+}
+
+body.dark {
+    --bg: #101321;
+    --card: #191e30;
+    --text: #edf0ff;
+    --muted: #aab3ca;
+    --accent: #a59aff;
+    --border: #303851;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    transition: 0.3s;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* NAVBAR */
+
+nav {
+    background: var(--card);
+    padding: 18px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+button {
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    padding: 70px 0;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin: 15px 0;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.profile {
+    background: var(--card);
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.avatar {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#6558e8,#19a7a0);
+    color: white;
+    font-size: 75px;
+    font-weight: bold;
+    display: grid;
+    place-items: center;
+    margin: auto;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    padding: 12px 22px;
+    margin-top: 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    border: none;
+    font-weight: bold;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+/* SECTIONS */
+
+section {
+    padding: 75px 0;
+}
+
+.section-title {
+    font-size: 35px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.section-desc {
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+/* ABOUT */
+
+.about-card {
+    background: var(--card);
+    padding: 30px;
+    border-radius: 18px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+}
+
+.skill-card h3 {
+    color: var(--accent);
+    margin-bottom: 15px;
+}
+
+.skill-card p {
+    color: var(--muted);
+    line-height: 2;
+}
+
+/* PROJECTS */
+
+.filters {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.filters button {
+    padding: 10px 18px;
+    margin: 5px;
+    border: none;
+    border-radius: 20px;
+    background: var(--card);
+    color: var(--text);
+    font-weight: bold;
+}
+
+.filters button.active {
+    background: var(--accent);
+    color: white;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 22px;
+}
+
+.project-card {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+}
+
+.project-card h3 {
+    color: var(--accent);
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.tags {
+    margin-top: 15px;
+    color: var(--accent);
+    font-size: 14px;
+}
+
+/* JOURNEY */
+
+.journey-card {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    border-left: 5px solid var(--accent);
+}
+
+.journey-card p {
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+/* CONTACT */
+
+.contact-card {
+    background: var(--card);
+    padding: 35px;
+    text-align: center;
+    border-radius: 20px;
+}
+
+.contact-card p {
+    color: var(--muted);
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+}
+
+/* ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: 0.7s;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px) {
+    .hero-content {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    nav ul {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+<div class="container nav-content">
+
+<div class="logo">Srija.</div>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#journey">Journey</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+<button class="btn" style="margin:0" onclick="toggleTheme()">
+🌙 Theme
+</button>
+
+</div>
+</nav>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+<div class="container hero-content">
+
+<div>
+<h3>Hello, I'm</h3>
+
+<h1>Srija <span>👋</span></h1>
+
+<h2>Computer Science Engineering Student</h2>
+
+<p>
+I am a third-year B.Tech CSE student passionate about
+Data Analytics, Python, Machine Learning and Web Development.
+I love learning new technologies and building real-world projects.
+</p>
+
+<a href="#projects" class="btn">View My Projects</a>
+<a href="#contact" class="btn">Contact Me</a>
+</div>
+
+<div class="profile">
+<div class="avatar">S</div>
+<h2 style="margin-top:20px">Srija</h2>
+<p>B.Tech CSE | 3rd Year</p>
+<p>Aspiring Data Analyst</p>
+</div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container">
+
+<h2 class="section-title">About Me</h2>
+
+<div class="about-card reveal">
+<p>
+I am currently pursuing B.Tech in Computer Science and Engineering.
+I am interested in Data Analytics and Artificial Intelligence.
+</p>
+
+<br>
+
+<p>
+I am learning Python, Excel, SQL, Machine Learning,
+HTML, CSS and JavaScript.
+</p>
+
+<br>
+
+<p>
+My goal is to become a Data Analyst and develop
+practical projects that solve real-world problems.
+</p>
+</div>
+
+</div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+<div class="container">
+
+<h2 class="section-title">My Skills</h2>
+
+<div class="skills-grid">
+
+<div class="skill-card reveal">
+<h3>Programming</h3>
+<p>Python</p>
+<p>C Programming</p>
+<p>Java Basics</p>
+<p>SQL</p>
+</div>
+
+<div class="skill-card reveal">
+<h3>Data Analytics</h3>
+<p>Excel</p>
+<p>NumPy</p>
+<p>Pandas</p>
+<p>Matplotlib</p>
+<p>Seaborn</p>
+</div>
+
+<div class="skill-card reveal">
+<h3>Machine Learning</h3>
+<p>Regression</p>
+<p>KNN</p>
+<p>Decision Trees</p>
+<p>Model Evaluation</p>
+</div>
+
+<div class="skill-card reveal">
+<h3>Web Development</h3>
+<p>HTML</p>
+<p>CSS</p>
+<p>JavaScript</p>
+<p>React Basics</p>
+</div>
+
+<div class="skill-card reveal">
+<h3>Tools</h3>
+<p>GitHub</p>
+<p>VS Code</p>
+<p>Jupyter Notebook</p>
+</div>
+
+<div class="skill-card reveal">
+<h3>Other Interests</h3>
+<p>Problem Solving</p>
+<p>AI Applications</p>
+<p>Data Visualization</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+<div class="container">
+
+<h2 class="section-title">My Projects</h2>
+
+<p class="section-desc">
+Some project ideas and learning projects I am exploring.
+</p>
+
+<div class="filters">
+<button class="active" onclick="filterProjects('all',this)">All</button>
+<button onclick="filterProjects('data',this)">Data & AI</button>
+<button onclick="filterProjects('web',this)">Web Development</button>
+</div>
+
+<div class="projects-grid">
+
+<div class="project-card reveal" data-category="data">
+<h3>AI College Assistant</h3>
+<p>
+An AI assistant concept that helps students
+get college information and answers to common questions.
+</p>
+<div class="tags">Python | Database | AI</div>
+</div>
+
+<div class="project-card reveal" data-category="web">
+<h3>TripSpotter</h3>
+<p>
+A travel website concept where users can
+explore destinations and manage bookings.
+</p>
+<div class="tags">HTML | CSS | JavaScript</div>
+</div>
+
+<div class="project-card reveal" data-category="web">
+<h3>Hostel Food Delivery App</h3>
+<p>
+A food ordering application idea for hostel students
+to order food conveniently.
+</p>
+<div class="tags">React | Node.js | Database</div>
+</div>
+
+<div class="project-card reveal" data-category="web">
+<h3>Notes Sharing Platform</h3>
+<p>
+A platform idea for students to upload,
+share and access academic notes.
+</p>
+<div class="tags">HTML | CSS | JavaScript</div>
+</div>
+
+<div class="project-card reveal" data-category="data">
+<h3>Data Analytics Dashboard</h3>
+<p>
+A dashboard project direction to analyse datasets,
+visualize trends and present useful insights.
+</p>
+<div class="tags">Python | Pandas | Excel</div>
+</div>
+
+<div class="project-card reveal" data-category="data">
+<h3>Machine Learning Practice</h3>
+<p>
+Practising classification, regression,
+feature selection and model evaluation.
+</p>
+<div class="tags">Python | Machine Learning</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- JOURNEY -->
+
+<section id="journey">
+<div class="container">
+
+<h2 class="section-title">My Learning Journey</h2>
+
+<div class="journey-card reveal">
+<h3>🎓 B.Tech CSE</h3>
+<p>Currently pursuing third year of Computer Science Engineering.</p>
+</div>
+
+<div class="journey-card reveal">
+<h3>📊 Data Analytics</h3>
+<p>Learning Excel, Python, SQL and data visualization.</p>
+</div>
+
+<div class="journey-card reveal">
+<h3>🤖 Machine Learning</h3>
+<p>Learning ML algorithms, statistics and model evaluation.</p>
+</div>
+
+<div class="journey-card reveal">
+<h3>💻 Web Development</h3>
+<p>Practising HTML, CSS, JavaScript and React.</p>
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container">
+
+<h2 class="section-title">Contact Me</h2>
+
+<div class="contact-card">
+<h2>Let's Connect!</h2>
+
+<p>
+I am interested in learning, collaborating
+and working on technology projects.
+</p>
+
+<a href="mailto:YOUR_EMAIL@example.com" class="btn">
+Send Email
+</a>
+
+</div>
+
+</div>
+</section>
+
+<footer>
+<p>© <span id="year"></span> Srija | Personal Portfolio</p>
+<p>Designed using HTML, CSS and JavaScript.</p>
+</footer>
+
+<script>
+
+// DARK / LIGHT MODE
+
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+}
+
+// PROJECT FILTER
+
+function filterProjects(category, button) {
+
+    let projects = document.querySelectorAll(".project-card");
+    let buttons = document.querySelectorAll(".filters button");
+
+    buttons.forEach(btn => btn.classList.remove("active"));
+    button.classList.add("active");
+
+    projects.forEach(project => {
+
+        if(category === "all" ||
+           project.dataset.category === category) {
+
+            project.style.display = "block";
+
+        } else {
+
+            project.style.display = "none";
+
+        }
+
+    });
+}
+
+// SCROLL ANIMATION
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+        }
+
+    });
+
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+// CURRENT YEAR
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
